@@ -155,29 +155,6 @@ include 'connection.php';
 
 if(isset($_POST['submit'] )){
 
-
-$description = mysql_real_escape_string($_POST['description']);
-$start_minute = mysql_real_escape_string($_POST['start_minute']);
-$start_hour = mysql_real_escape_string($_POST['start_hour']);
-$end_minute = mysql_real_escape_string($_POST['end_minute']);
-$end_hour = mysql_real_escape_string($_POST['end_hour']);
-$day = mysql_real_escape_string($_POST['day']);
-$month = mysql_real_escape_string($_POST['month']);
-$year = mysql_real_escape_string($_POST['year']);
-$level = mysql_real_escape_string($_POST['level']);
-$sector = mysql_real_escape_string($_POST['sector']);
-$occupation = mysql_real_escape_string($_POST['occupation']);
-
-$role = 'exam_provider';
-
-
-
-$user_id = $_SESSION['user_id'];
-
-
-
-
-
 $servername = "localhost";
 $username = "root";
 $password = "";
@@ -187,6 +164,21 @@ $dbname = "coc";
     if ($conn->connect_error) {
         die("Connection failed: " . $conn->connect_error);
 }
+
+$description = $conn->real_escape_string($_POST['description']);
+$start_minute = $conn->real_escape_string($_POST['start_minute']);
+$start_hour = $conn->real_escape_string($_POST['start_hour']);
+$end_minute = $conn->real_escape_string($_POST['end_minute']);
+$end_hour = $conn->real_escape_string($_POST['end_hour']);
+$day = $conn->real_escape_string($_POST['day']);
+$month = $conn->real_escape_string($_POST['month']);
+$year = $conn->real_escape_string($_POST['year']);
+$level = $conn->real_escape_string($_POST['level']);
+$sector = $conn->real_escape_string($_POST['sector']);
+$occupation = $conn->real_escape_string($_POST['occupation']);
+
+$user_id = $_SESSION['user_id'];
+
 /* $currentdate=date('Y');
 if ($year>=$currentdate) {
 

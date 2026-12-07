@@ -146,28 +146,6 @@ include 'connection.php';
 
 if(isset($_POST['submit'] )){
 
-
-$question = mysql_real_escape_string($_POST['question']);
-$choice_1= mysql_real_escape_string($_POST['choice_1']);
-$choice_2 = mysql_real_escape_string($_POST['choice_2']);
-$choice_3 = mysql_real_escape_string($_POST['choice_3']);
-$choice_4 = mysql_real_escape_string($_POST['choice_4']);
-
-$time = mysql_real_escape_string($_POST['time']);
-$level = mysql_real_escape_string($_POST['level']);
-$sector = mysql_real_escape_string($_POST['sector']);
-$occupation = mysql_real_escape_string($_POST['occupation']);
-$answer = mysql_real_escape_string($_POST['answer']);
-
-$role = 'exam_provider';
-
-
-$question_type = 1;
-$comment = 'null';
-$status = 3;
-
-$user_id = $_SESSION['user_id'];
-
 $servername = "localhost";
 $username = "root";
 $password = "";
@@ -177,6 +155,27 @@ $dbname = "coc";
     if ($conn->connect_error) {
         die("Connection failed: " . $conn->connect_error);
 } 
+
+$question = $conn->real_escape_string($_POST['question']);
+$choice_1= $conn->real_escape_string($_POST['choice_1']);
+$choice_2 = $conn->real_escape_string($_POST['choice_2']);
+$choice_3 = $conn->real_escape_string($_POST['choice_3']);
+$choice_4 = $conn->real_escape_string($_POST['choice_4']);
+
+$time = $conn->real_escape_string($_POST['time']);
+$level = $conn->real_escape_string($_POST['level']);
+$sector = $conn->real_escape_string($_POST['sector']);
+$occupation = $conn->real_escape_string($_POST['occupation']);
+$answer = $conn->real_escape_string($_POST['answer']);
+
+$role = 'exam_provider';
+
+
+$question_type = 1;
+$comment = 'null';
+$status = 3;
+
+$user_id = $_SESSION['user_id'];
 
 $sql = "INSERT INTO questions (question_type,question,level,choice1,choice2,choice3,choice4,answer,comment,occupation,sector,status,user_id,timee) VALUES ('$question_type','$question','$level','$choice_1','$choice_2','$choice_3','$choice_4','$answer','$comment','$occupation','$sector','$status','$user_id','$time') ";
 
