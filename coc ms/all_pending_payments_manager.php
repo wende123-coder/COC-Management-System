@@ -1,0 +1,103 @@
+<?php
+
+
+session_start();
+
+$role = $_SESSION['role'];
+if ($role == 'manager') {
+include 'manager_header.php';
+
+    
+  }else{
+    echo "<script>alert('You are Not Allowed To See this Page!');window.location='logout.php';</script>";
+  }
+  
+
+
+?>
+
+  <div class="container-fluid">
+
+          <!-- Page Heading -->
+          <h1 class="h3 mb-2 text-gray-800">All Pending Payments</h1>
+          
+
+          <!-- DataTales Example -->
+          <div class="card shadow mb-4">
+            <div class="card-header py-3">
+              <h6 class="m-0 font-weight-bold text-primary">All Pending Payments</h6>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                  <thead>
+                    <tr>
+                      <th>First Name</th>
+                      <th>Last Name</th>
+                      <th>Reciept No</th>
+                    </tr>
+                  </thead>
+                  <tfoot>
+                    <tr>
+                      <th>First Name</th>
+                      <th>Last Name</th>
+                      <th>Reciept No</th>
+                    </tr>
+                  </tfoot>
+                   <tbody>
+                  <?php
+$servername = "localhost";
+$username = "root";
+$password = "";
+$dbname = "coc";
+
+$conn = new mysqli($servername, $username, $password, $dbname);
+
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+} 
+
+$user = $_SESSION['user_id'];
+$sql = "SELECT * FROM rec_number WHERE status = 0";
+$result = $conn->query($sql);
+
+if ($result->num_rows > 0) {
+    // output data of each row
+    while($row = $result->fetch_assoc()) {
+
+        echo "<tr>";
+
+        echo "<td>".$row['first_name']."</td>";
+        echo "<td>".$row['last_name']."</td>";
+        echo "<td>".$row['rec_number']."</td>";
+
+  
+        echo "</tr>";
+
+
+    }
+} else {
+    echo "No Payments Yet!";
+}
+$conn->close();
+?>
+                 
+                    
+                    
+                   
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+        <!-- /.container-fluid -->
+
+      </div>
+
+
+<?php 
+include 'cashier_footer.php';
+
+?>

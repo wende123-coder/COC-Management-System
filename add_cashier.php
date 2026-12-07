@@ -1,0 +1,198 @@
+<?php
+
+
+session_start();
+
+$role = $_SESSION['role'];
+if ($role == 'admin') {
+include 'admin_header.php';
+  }else{
+    echo "<script>alert('You are Not Allowed To See this Page!');window.location='logout.php';</script>";
+  }
+  
+
+
+?>
+
+
+
+
+
+
+
+
+
+  <div class="container">
+
+    <div class="card o-hidden border-0 shadow-lg my-5">
+      <div class="card-body p-0">
+        <!-- Nested Row within Card Body -->
+        <div class="row">
+          <div class="col-lg-7">
+            <div class="p-5">
+              <div class="text-center">
+                <h1 class="h4 text-gray-900 mb-4">Register a Cashier Account!</h1>
+              </div>
+              <form class="user" action="#" method="POST">
+                <div class="form-group row">
+                  <div class="col-sm-6 mb-3 mb-sm-0">
+                    <input type="text" class="form-control form-control-user" id="exampleFirstName" required name="first_name" placeholder="First Name">
+                  </div>
+                  <div class="col-sm-6">
+                    <input type="text" class="form-control form-control-user" id="exampleLastName"required name="last_name" placeholder="Last Name">
+                  </div>
+                </div>
+                
+                  
+
+                <div class="form-group row">
+                  <div class="col-sm-6 mb-3 mb-sm-0">
+                    <input type="text" class="form-control form-control-user" id="exampleFirstName"required name="user_name" placeholder="Username">
+                  </div>
+                  <div class="col-sm-6">
+                    <input type="text" class="form-control form-control-user" id="exampleLastName"required name="phone_number" placeholder="Phone Number">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <input type="email" class="form-control form-control-user" id="exampleInputEmail" required name="email" placeholder="Email Address">
+                </div>
+
+                <div class="form-group row">
+                  <div class="col-sm-6 mb-3 mb-sm-0">
+                    <input type="password" class="form-control form-control-user" id="exampleInputPassword" required name="password" placeholder="Password">
+                  </div>
+                  <div class="col-sm-6">
+                    <input type="password" class="form-control form-control-user" id="exampleRepeatPassword"required name="confirm_password" placeholder="Repeat Password">
+                  </div>
+                </div>
+
+           
+
+                 <div class="form-group row">
+                  <div class="col-sm-6 mb-3 mb-sm-0">
+                    <input type="number" class="form-control form-control-user" id="exampleFirstName"required name="age" placeholder="age">
+                  </div>
+                 <div class="col-sm-6 mb-3 mb-sm-0">
+                      <select required name="gender">
+                                <option>Select Gender</option>
+                                <option value="1">Male</option>
+                                <option value="2">Female</option>
+                            </select>
+                  </div>
+                </div>
+
+                  <div class="form-group">
+                  <input type="text" class="form-control form-control-user" id="exampleInputEmail" required name="address" placeholder="Address">
+                </div>
+                
+
+
+                               
+
+             
+                
+
+
+
+                <input type="submit" name="submit" class="btn btn-primary btn-user btn-block" value="Add Cashier">
+                  
+                </a>
+                <hr>
+               
+              </form>
+              <hr>
+              <!-- <div class="text-center">
+                <a class="small" href="forgot-password.html">Forgot Password?</a>
+              </div> -->
+              <div class="text-center">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+
+
+<?php 
+include 'connection.php';
+
+if(isset($_POST['submit'] )){
+
+
+$first_name = mysql_real_escape_string($_POST['first_name']);
+$last_name = mysql_real_escape_string($_POST['last_name']);
+$user_name = mysql_real_escape_string($_POST['user_name']);
+$phone_number = mysql_real_escape_string($_POST['phone_number']);
+$email = mysql_real_escape_string($_POST['email']);
+$password = mysql_real_escape_string($_POST['password']);
+$confirm_password = mysql_real_escape_string($_POST['confirm_password']);
+$address = mysql_real_escape_string($_POST['address']);
+$age = mysql_real_escape_string($_POST['age']);
+$gender = mysql_real_escape_string($_POST['gender']);
+$role = 'cashier';
+
+$minute = date('i');
+$year = date('Y');
+$month = date('m');
+$day = date('d');
+
+$account_type = 'cashier';
+
+
+
+
+
+
+$user_data = "INSERT INTO users (first_name,last_name,user_name,password,gender,age,address,email,phone_number,role) VALUES ('$first_name','$last_name','$user_name','$password','$gender','$age','$address','$email','$phone_number','$role') ";
+
+
+
+
+if($password === $confirm_password){
+
+$servername = "localhost";
+$username = "root";
+$password = "";
+$dbname = "coc";
+
+  $conn = new mysqli($servername, $username, $password, $dbname);
+    if ($conn->connect_error) {
+        die("Connection failed: " . $conn->connect_error);
+} 
+
+$sql = "INSERT INTO users (first_name,last_name,user_name,password,gender,age,address,email,phone_number,role) VALUES ('$first_name','$last_name','$user_name','$confirm_password','$gender','$age','$address','$email','$phone_number','$role') ";
+
+if ($conn->query($sql) === TRUE) {
+     echo "<script>alert('succesfully_registerd!!!');window.location='all_cashiers.php';</script>";
+
+      header('location:admin.php');
+} else {
+    echo "Error: " . $sql . "<br>" . $conn->error;
+}
+
+$conn->close();
+
+ 
+}else{
+  echo "<script>alert('the passwords doesn't match');</script>";
+}
+
+
+
+
+
+
+
+
+}
+
+?>
+
+
+<?php 
+   include 'admin_footer.php';
+
+?>
