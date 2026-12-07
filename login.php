@@ -38,19 +38,16 @@
                 <div class="p-5">
                   <div class="text-center">
                     <?php
-                    session_start(); 
+                    session_start();
                       if(isset($_SESSION['message'])){
                       echo '<h1 class="h4 text-red-900 mb-4" style="color:red">'.$_SESSION['message'].'!</h1>';
                       session_destroy();
                     }else if(isset($_SESSION['activate'])){
                       echo '<h1 class="h4 text-red-900 mb-4" style="color:red">'.$_SESSION['activate'].'!</h1>';
                       session_destroy();
-
                     }
                     else{
                       echo '<h1 class="h4 text-gray-900 mb-4">Welcome!</h1>';
-                      session_destroy();
-                      
                     }
                     ?>
                   </div>

@@ -10,12 +10,18 @@ class User extends connection{
     
     public function check_login($username, $password){
 
-        $sql = "SELECT * FROM users WHERE user_name = '$username' AND password = '$password'";
-        $query = $this->connection->query($sql);
+        $stmt = $this->connection->prepare("SELECT * FROM users WHERE user_name = ?");
+        $stmt->bind_param("s", $username);
+        $stmt->execute();
+        $result = $stmt->get_result();
 
-        if($query->num_rows > 0){
-            $row = $query->fetch_array();
-            return $row;
+        if($result->num_rows > 0){
+            $row = $result->fetch_array();
+            // Verify password (supports both plain-text legacy passwords and hashed passwords)
+            if($row['password'] === $password || password_verify($password, $row['password'])){
+                return $row;
+            }
+            return false;
         }
         else{
             return false;

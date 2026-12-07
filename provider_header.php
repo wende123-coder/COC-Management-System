@@ -32,7 +32,7 @@
       <!-- Sidebar - Brand -->
       <a class="sidebar-brand d-flex align-items-center justify-content-center" href="approved_questions_by_provider.php">
         <div class="sidebar-brand-icon rotate-n-15">
-          <i class="fas fa-=-wink"></i>
+          <i class="fas fa-graduation-cap"></i>
         </div>
         <div class="sidebar-brand-text mx-3"><?php  echo $_SESSION['name'];?></div>
       </a>
