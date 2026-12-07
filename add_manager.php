@@ -128,16 +128,16 @@ include 'connection.php';
 if(isset($_POST['submit'] )){
 
 
-$first_name = mysql_real_escape_string($_POST['first_name']);
-$last_name = mysql_real_escape_string($_POST['last_name']);
-$user_name = mysql_real_escape_string($_POST['user_name']);
-$phone_number = mysql_real_escape_string($_POST['phone_number']);
-$email = mysql_real_escape_string($_POST['email']);
-$password = mysql_real_escape_string($_POST['password']);
-$confirm_password = mysql_real_escape_string($_POST['confirm_password']);
-$address = mysql_real_escape_string($_POST['address']);
-$age = mysql_real_escape_string($_POST['age']);
-$gender = mysql_real_escape_string($_POST['gender']);
+$first_name = $conn->real_escape_string($_POST['first_name']);
+$last_name = $conn->real_escape_string($_POST['last_name']);
+$user_name = $conn->real_escape_string($_POST['user_name']);
+$phone_number = $conn->real_escape_string($_POST['phone_number']);
+$email = $conn->real_escape_string($_POST['email']);
+$password = $conn->real_escape_string($_POST['password']);
+$confirm_password = $conn->real_escape_string($_POST['confirm_password']);
+$address = $conn->real_escape_string($_POST['address']);
+$age = $conn->real_escape_string($_POST['age']);
+$gender = $conn->real_escape_string($_POST['gender']);
 $role = 'manager';
 
 $minute = date('i');
@@ -169,7 +169,16 @@ $dbname = "coc";
         die("Connection failed: " . $conn->connect_error);
 } 
 
-$sql = "INSERT INTO users (first_name,last_name,user_name,password,gender,age,address,email,phone_number,role) VALUES ('$first_name','$last_name','$user_name','$confirm_password','$gender','$age','$address','$email','$phone_number','$role') ";
+$first_name = $conn->real_escape_string($_POST['first_name']);
+$last_name = $conn->real_escape_string($_POST['last_name']);
+$user_name = $conn->real_escape_string($_POST['user_name']);
+$phone_number = $conn->real_escape_string($_POST['phone_number']);
+$email = $conn->real_escape_string($_POST['email']);
+$password = $conn->real_escape_string($_POST['password']);
+$confirm_password = $conn->real_escape_string($_POST['confirm_password']);
+$address = $conn->real_escape_string($_POST['address']);
+$age = $conn->real_escape_string($_POST['age']);
+$gender = $conn->real_escape_string($_POST['gender']); (first_name,last_name,user_name,password,gender,age,address,email,phone_number,role) VALUES ('$first_name','$last_name','$user_name','$confirm_password','$gender','$age','$address','$email','$phone_number','$role') ";
 
 if ($conn->query($sql) === TRUE) {
      echo "<script>alert('succesfully_registerd!!!');window.location='all_managers.php';</script>";

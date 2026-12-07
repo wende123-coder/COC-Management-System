@@ -24,14 +24,14 @@ $username = "root";
 $password = "";
 $dbname = "coc";
 
-//$comment = mysql_real_escape_string($_POST['comment']);
-$idd  = mysql_real_escape_string($_GET['id']);
-
 $conn = mysqli_connect($servername, $username, $password, $dbname);
 
 if (!$conn) {
     die("Connection failed: " . mysqli_connect_error());
 }
+
+//$comment = mysqli_real_escape_string($conn, $_POST['comment']);
+$idd  = mysqli_real_escape_string($conn, $_GET['id']);
 
 $sql = "SELECT * FROM users WHERE id = '$idd'";
 $result = mysqli_query($conn, $sql);

@@ -34,7 +34,7 @@
       <!-- Sidebar - Brand -->
       <a class="sidebar-brand d-flex align-items-center justify-content-center" href="change_role_manager.php">
         <div class="sidebar-brand-icon rotate-n-15">
-          <i class="fas fa-=-wink"></i>
+          <i class="fas fa-graduation-cap"></i>
         </div>
         <div class="sidebar-brand-text mx-3"><?php echo $_SESSION['name'];?></div>
       </a>
@@ -228,7 +228,6 @@
                   <i class="fas fa-cogs fa-sm fa-fw mr-2 text-gray-400"></i>
                   Change Password
                 </a>
-                <a class="dropdown-item" href="#">
 
                 <div class="dropdown-divider"></div>
                 <a class="dropdown-item" href="logout.php" data-toggle="modal" data-target="#logoutModal">
