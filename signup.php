@@ -208,9 +208,9 @@ $dbname = "coc";
 
 $can_register = 0;
 
-$first_name = mysql_real_escape_string($_POST['first_name']);
-$last_name = mysql_real_escape_string($_POST['last_name']);
-$rec_number = mysql_real_escape_string($_POST['rec_number']);
+$first_name = $conn->real_escape_string($_POST['first_name']);
+$last_name = $conn->real_escape_string($_POST['last_name']);
+$rec_number = $conn->real_escape_string($_POST['rec_number']);
 
 
 $check_if_payed = "SELECT * FROM rec_number WHERE first_name = '$first_name' AND last_name = '$last_name' AND rec_number = '$rec_number' AND status = 0";
@@ -229,18 +229,18 @@ if ($result = $conn->query($check_if_payed)) {
 if($can_register === 1){
 
 
-$user_name = mysql_real_escape_string($_POST['user_name']);
-$phone_number = mysql_real_escape_string($_POST['phone_number']);
-$email = mysql_real_escape_string($_POST['email']);
-$password = mysql_real_escape_string($_POST['password']);
-$confirm_password = mysql_real_escape_string($_POST['confirm_password']);
-$address = mysql_real_escape_string($_POST['address']);
-$age = mysql_real_escape_string($_POST['age']);
-$gender = mysql_real_escape_string($_POST['gender']);
-$level = mysql_real_escape_string($_POST['level']);
-$sector = mysql_real_escape_string($_POST['sector']);
-$occupation = mysql_real_escape_string($_POST['occupation']);
-$program = mysql_real_escape_string($_POST['program']);
+$user_name = $conn->real_escape_string($_POST['user_name']);
+$phone_number = $conn->real_escape_string($_POST['phone_number']);
+$email = $conn->real_escape_string($_POST['email']);
+$password = $conn->real_escape_string($_POST['password']);
+$confirm_password = $conn->real_escape_string($_POST['confirm_password']);
+$address = $conn->real_escape_string($_POST['address']);
+$age = $conn->real_escape_string($_POST['age']);
+$gender = $conn->real_escape_string($_POST['gender']);
+$level = $conn->real_escape_string($_POST['level']);
+$sector = $conn->real_escape_string($_POST['sector']);
+$occupation = $conn->real_escape_string($_POST['occupation']);
+$program = $conn->real_escape_string($_POST['program']);
 $role = 'candidate';
 
 $minute = date('i');
